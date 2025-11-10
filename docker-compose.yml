@@ -1,0 +1,84 @@
+version: '3.8'
+
+services:
+  workout-core:
+    build:
+      context: .
+      dockerfile: WorkoutCore/Dockerfile
+    ports:
+      - "8080:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=FitnessDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - RabbitMQ__Host=rabbitmq
+      - Jwt__Issuer=FitnessTracker
+      - Jwt__Audience=FitnessTrackerUsers
+      - Jwt__Key=YourSuperSecretKeyForJWTThatIsAtLeast32CharsLong!!
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - fitness-net
+
+  progress-analytics:
+    build:
+      context: .
+      dockerfile: ProgressAnalytics/Dockerfile
+    ports:
+      - "8081:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=FitnessDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true;MultipleActiveResultSets=true
+      - RabbitMQ__Host=rabbitmq
+      - Jwt__Issuer=FitnessTracker
+      - Jwt__Audience=FitnessTrackerUsers
+      - Jwt__Key=YourSuperSecretKeyForJWTThatIsAtLeast32CharsLong!!
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - fitness-net
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "YourStrong@Passw0rd"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - db-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "sqlcmd -S localhost -U sa -P YourStrong@Passw0rd -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fitness-net
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"  # Management UI: http://localhost:15672 (guest/guest)
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+    networks:
+      - fitness-net
+
+volumes:
+  db-data:
+
+networks:
+  fitness-net:
+    driver: bridge

@@ -1,0 +1,6 @@
+@FitnessTracker.ProgressAnalytics_HostAddress = http://localhost:5101
+
+GET {{FitnessTracker.ProgressAnalytics_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

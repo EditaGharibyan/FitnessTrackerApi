@@ -1,0 +1,42 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FitnessTracker.Domain", "FitnessTracker.Domain\FitnessTracker.Domain.csproj", "{9B8924E8-9D97-4CB8-844A-18F1AE2BB194}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FitnessTracker.WorkoutCore", "WorkoutCore\FitnessTracker.WorkoutCore.csproj", "{77FC393F-3A0D-4188-994C-90149F1AD318}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FitnessTracker.ProgressAnalytics", "FitnessTracker.ProgressAnalytics\FitnessTracker.ProgressAnalytics.csproj", "{AF31145B-78F1-4864-8EA2-D2812425B2DC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9B8924E8-9D97-4CB8-844A-18F1AE2BB194}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B8924E8-9D97-4CB8-844A-18F1AE2BB194}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B8924E8-9D97-4CB8-844A-18F1AE2BB194}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B8924E8-9D97-4CB8-844A-18F1AE2BB194}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77FC393F-3A0D-4188-994C-90149F1AD318}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77FC393F-3A0D-4188-994C-90149F1AD318}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77FC393F-3A0D-4188-994C-90149F1AD318}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77FC393F-3A0D-4188-994C-90149F1AD318}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF31145B-78F1-4864-8EA2-D2812425B2DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF31145B-78F1-4864-8EA2-D2812425B2DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF31145B-78F1-4864-8EA2-D2812425B2DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF31145B-78F1-4864-8EA2-D2812425B2DC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {858206FE-CD79-442C-9C8E-D1C21EE052A4}
+	EndGlobalSection
+EndGlobal
